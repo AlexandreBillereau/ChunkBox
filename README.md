@@ -1,22 +1,40 @@
-# ChunkBox Prototype
+# ChunkBox
 
-Welcome to ChunkBox Prototype, an application designed to optimize your learning experience using the spaced learning method. Developed using a combination of React and Rust, ChunkBox offers an approach for reinforcing your knowledge effectively and sustainably over time.
+Desktop flashcard app that schedules reviews with the **Leitner system** (spaced repetition): a card you answer correctly moves up a level and comes back later; a card you miss goes back to level 1.
 
-# How to dev on
+Built with **Tauri (Rust)** for a small native binary, **React + Tailwind** for the UI and a local **SQLite** database, so everything works offline and stays on your machine.
 
-```sh
-npm i # for install dependecies
+## Features
 
-npm run tauri dev # to pass in dev mode work in any
-                  # device.
+- Create boxes (one per subject) and add question / answer cards
+- Daily review session with only the cards that are due
+- Level-based scheduling: correct → next level, wrong → back to level 1
+- Local storage in SQLite through `tauri-plugin-sql`
+
+## Stack
+
+| Layer | Tech |
+|---|---|
+| Shell | Tauri 1.5 (Rust) |
+| UI | React 18, Tailwind CSS, Vite |
+| Data | SQLite (`boxs`, `levels`, `questions` tables) |
+
+```
+src/
+├── backend/      SQLite access (db.ts), review-date logic
+├── components/   start, create card, review screens
+└── leitnerBox.jsx
+src-tauri/        Rust entry point and Tauri config
 ```
 
-# How to build
+## Run it
 
-```sh
-npm run tauri build # > Windows work
-                    # > Mac os owrk
-                    # > Linux your probably need a docker
-                    #   and the tauri documentation.
+Requirements: Node.js 18+, Rust and the [Tauri prerequisites](https://tauri.app/v1/guides/getting-started/prerequisites).
 
+```bash
+npm install
+npm run tauri dev     # development
+npm run tauri build   # native installer for the current OS
 ```
+
+Status: prototype (2024).
